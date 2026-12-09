@@ -1,0 +1,795 @@
+{
+ "document.inspect": {
+  "active_sketch": null,
+  "bodies": [
+   {
+    "feature": 1,
+    "name": "Body1",
+    "visible": true
+   },
+   {
+    "feature": 2,
+    "name": "Body2",
+    "visible": true
+   },
+   {
+    "feature": 3,
+    "name": "Body3",
+    "visible": true
+   },
+   {
+    "feature": 4,
+    "name": "Body4",
+    "visible": true
+   }
+  ],
+  "dirty": false,
+  "hidden_origin": [],
+  "marker": 4,
+  "metadata": {},
+  "name": "primitives",
+  "params": [],
+  "path": "/tmp/tmpq11tzx6y/primitives.sc",
+  "redo": 0,
+  "revision": 1,
+  "selection": [],
+  "sketches": [],
+  "timeline": [
+   {
+    "error": null,
+    "id": 1,
+    "ms": 11.642636,
+    "name": "Cone1",
+    "rolled_back": false,
+    "suppressed": false,
+    "type": "ConeFeature",
+    "warning": null
+   },
+   {
+    "error": null,
+    "id": 2,
+    "ms": 12.522913,
+    "name": "Sphere1",
+    "rolled_back": false,
+    "suppressed": false,
+    "type": "SphereFeature",
+    "warning": null
+   },
+   {
+    "error": null,
+    "id": 3,
+    "ms": 15.408824999999998,
+    "name": "Torus1",
+    "rolled_back": false,
+    "suppressed": false,
+    "type": "TorusFeature",
+    "warning": null
+   },
+   {
+    "error": null,
+    "id": 4,
+    "ms": 6.711061,
+    "name": "Cylinder1",
+    "rolled_back": false,
+    "suppressed": false,
+    "type": "CylinderFeature",
+    "warning": null
+   }
+  ],
+  "timeline_folders": [],
+  "undo": 0,
+  "units": "mm"
+ },
+ "bodies": {
+  "Body1": {
+   "model.faces": {
+    "body": "Body1",
+    "faces": [
+     {
+      "area": 2634.3055241402726,
+      "centroid": [
+       2.379380187084574e-16,
+       5.434720654590902e-16,
+       12.002488634591618
+      ],
+      "cone": {
+       "apex": [
+        0.0,
+        0.0,
+        40.0
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        -1.0
+       ],
+       "half_angle_deg": 26.56505117707799
+      },
+      "exact": true,
+      "index": 0,
+      "name": "F1:side",
+      "plane_normal": null,
+      "point": [
+       14.41943178056226,
+       13.36736177594806,
+       0.6753830928581763
+      ],
+      "surface_type": "cone"
+     },
+     {
+      "area": 1256.6370614359175,
+      "centroid": [
+       -5.1788462731949e-16,
+       7.284531021636782e-16,
+       1.3987361151100063e-15
+      ],
+      "exact": true,
+      "index": 1,
+      "name": "F1:bottom",
+      "plane_normal": [
+       3.352026207219691e-16,
+       3.075395902942391e-17,
+       -1.0
+      ],
+      "point": [
+       0.28332021515987715,
+       5.486594315288235,
+       0.0
+      ],
+      "surface_type": "plane"
+     },
+     {
+      "area": 78.53981633974485,
+      "centroid": [
+       1.0445443164357618e-16,
+       2.0890886328715236e-16,
+       29.999999999999996
+      ],
+      "exact": true,
+      "index": 2,
+      "name": "F1:top",
+      "plane_normal": [
+       -2.743158030944668e-30,
+       -1.9303258571844958e-15,
+       1.0
+      ],
+      "point": [
+       2.9167038930604114,
+       -1.1968842090788867,
+       30.000000000000004
+      ],
+      "surface_type": "plane"
+     }
+    ]
+   },
+   "model.edges": {
+    "body": "Body1",
+    "edges": [
+     {
+      "end": [
+       20.0,
+       0.0,
+       3.552713678800501e-15
+      ],
+      "index": 0,
+      "length": 33.54101966249684,
+      "mid": [
+       12.5,
+       0.0,
+       15.000000000000002
+      ],
+      "name": "F1:side",
+      "start": [
+       5.0,
+       0.0,
+       30.0
+      ]
+     },
+     {
+      "end": [
+       5.0,
+       0.0,
+       30.0
+      ],
+      "index": 1,
+      "length": 31.21348485699959,
+      "mid": [
+       -4.999999999999999,
+       2.877472635796903e-15,
+       30.0
+      ],
+      "name": "F1:side|F1:top",
+      "start": [
+       5.0,
+       0.0,
+       30.0
+      ]
+     },
+     {
+      "end": [
+       20.0,
+       0.0,
+       3.552713678800501e-15
+      ],
+      "index": 2,
+      "length": 125.4607030447591,
+      "mid": [
+       -19.999999999999996,
+       1.877783516794525e-14,
+       3.552713678800501e-15
+      ],
+      "name": "F1:bottom|F1:side",
+      "start": [
+       20.0,
+       0.0,
+       3.552713678800501e-15
+      ]
+     }
+    ]
+   },
+   "inspect.measure": {
+    "bodies": [
+     {
+      "area_mm2": 3969.4824019159346,
+      "bbox": {
+       "max": [
+        20.0,
+        20.0,
+        30.0
+       ],
+       "min": [
+        -20.0,
+        -20.0,
+        3.552713678800501e-15
+       ]
+      },
+      "center_of_mass": [
+       8.343615116934163e-17,
+       -2.148884206131295e-15,
+       9.642857142857146
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+       "cone": 1,
+       "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+       "edges": 3,
+       "faces": 3,
+       "shells": 1,
+       "vertices": 2
+      },
+      "mass_g": 21.276436246436877,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Body1",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 16493.361431346413
+     }
+    ],
+    "body_count": 1,
+    "total": {
+     "area_mm2": 3969.4824019159346,
+     "edges": 3,
+     "faces": 3,
+     "mass_g": 21.276436246436877,
+     "open_bodies_skipped": 0,
+     "vertices": 2,
+     "volume_mm3": 16493.361431346413
+    }
+   },
+   "inspect.classify_points": {
+    "body": "Body1",
+    "results": [
+     {
+      "class": "on",
+      "face": "F1:side",
+      "normal": [
+       0.6559317230607749,
+       0.6080736589283596,
+       0.4472135954999581
+      ]
+     }
+    ]
+   }
+  },
+  "Body2": {
+   "model.faces": {
+    "body": "Body2",
+    "faces": [
+     {
+      "area": 2827.4333882308138,
+      "centroid": [
+       99.99999999999966,
+       9.115121132451769e-17,
+       -3.318911635826394e-15
+      ],
+      "exact": false,
+      "index": 0,
+      "name": "F2:face:0",
+      "plane_normal": null,
+      "point": [
+       105.65194177074694,
+       11.843840003027392,
+       -7.26491625573027
+      ],
+      "sphere": {
+       "center": [
+        100.0,
+        0.0,
+        0.0
+       ],
+       "radius": 15.0
+      },
+      "surface_type": "sphere"
+     }
+    ]
+   },
+   "model.edges": {
+    "body": "Body2",
+    "edges": [
+     {
+      "end": [
+       100.0,
+       0.0,
+       15.0
+      ],
+      "index": 0,
+      "length": 47.09336646557721,
+      "mid": [
+       115.0,
+       0.0,
+       -7.105427357601002e-15
+      ],
+      "name": "F2:face:0",
+      "start": [
+       100.0,
+       0.0,
+       -15.0
+      ]
+     }
+    ]
+   },
+   "inspect.measure": {
+    "bodies": [
+     {
+      "area_mm2": 2827.4333882308138,
+      "bbox": {
+       "max": [
+        115.00000000000001,
+        15.000000000000005,
+        15.0
+       ],
+       "min": [
+        84.99999999999999,
+        -15.000000000000005,
+        -15.0
+       ]
+      },
+      "center_of_mass": [
+       100.0,
+       2.573343600054235e-16,
+       -2.4756194955329137e-15
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 1,
+      "face_types": {
+       "sphere": 1
+      },
+      "faces": 1,
+      "kernel": {
+       "edges": 1,
+       "faces": 1,
+       "shells": 1,
+       "vertices": 2
+      },
+      "mass_g": 18.236945354088746,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Body2",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 14137.166941154068
+     }
+    ],
+    "body_count": 1,
+    "total": {
+     "area_mm2": 2827.4333882308138,
+     "edges": 1,
+     "faces": 1,
+     "mass_g": 18.236945354088746,
+     "open_bodies_skipped": 0,
+     "vertices": 2,
+     "volume_mm3": 14137.166941154068
+    }
+   },
+   "inspect.classify_points": {
+    "body": "Body2",
+    "results": [
+     {
+      "class": "on",
+      "face": "F2:face:0",
+      "normal": [
+       0.37679611804979446,
+       0.7895893335351601,
+       -0.48432775038201886
+      ]
+     }
+    ]
+   }
+  },
+  "Body3": {
+   "model.faces": {
+    "body": "Body3",
+    "faces": [
+     {
+      "area": 7106.115168784341,
+      "centroid": [
+       199.99972152698868,
+       -9.736113674844738e-06,
+       -7.2107425862619e-06
+      ],
+      "exact": false,
+      "index": 0,
+      "name": "F3:face:0",
+      "plane_normal": null,
+      "point": [
+       226.6188540758063,
+       22.2778031270195,
+       -3.7155174240597675
+      ],
+      "surface_type": "torus",
+      "torus": {
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "center": [
+        200.0,
+        0.0,
+        0.0
+       ],
+       "major": 30.0,
+       "minor": 6.0
+      }
+     }
+    ]
+   },
+   "model.edges": {
+    "body": "Body3",
+    "edges": [
+     {
+      "end": [
+       236.0,
+       0.0,
+       0.0
+      ],
+      "index": 0,
+      "length": 37.456181828399465,
+      "mid": [
+       224.0,
+       0.0,
+       4.440892098500626e-16
+      ],
+      "name": "F3:face:0~2",
+      "start": [
+       236.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "end": [
+       236.0,
+       0.0,
+       0.0
+      ],
+      "index": 1,
+      "length": 225.82926548056628,
+      "mid": [
+       164.0,
+       1.687538997430238e-14,
+       0.0
+      ],
+      "name": "F3:face:0~1",
+      "start": [
+       236.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "inspect.measure": {
+    "bodies": [
+     {
+      "area_mm2": 7106.11516878434,
+      "bbox": {
+       "max": [
+        236.00000000000003,
+        36.0,
+        6.0
+       ],
+       "min": [
+        164.0,
+        -36.0,
+        -6.0
+       ]
+      },
+      "center_of_mass": [
+       200.0,
+       0.0,
+       -2.4819269969782742e-16
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 1,
+      "face_types": {
+       "other": 1
+      },
+      "faces": 1,
+      "kernel": {
+       "edges": 2,
+       "faces": 1,
+       "shells": 1,
+       "vertices": 1
+      },
+      "mass_g": 27.500665703195416,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Body3",
+      "notes": [],
+      "vertices": 1,
+      "volume_mm3": 21318.345506353035
+     }
+    ],
+    "body_count": 1,
+    "total": {
+     "area_mm2": 7106.11516878434,
+     "edges": 1,
+     "faces": 1,
+     "mass_g": 27.500665703195416,
+     "open_bodies_skipped": 0,
+     "vertices": 1,
+     "volume_mm3": 21318.345506353035
+    }
+   },
+   "inspect.classify_points": {
+    "body": "Body3",
+    "results": [
+     {
+      "class": "on",
+      "face": "F3:face:0",
+      "normal": [
+       0.6021379512927952,
+       0.5039402032862084,
+       -0.6192529040099612
+      ]
+     }
+    ]
+   }
+  },
+  "Body4": {
+   "model.faces": {
+    "body": "Body4",
+    "faces": [
+     {
+      "area": 1570.7963267948976,
+      "centroid": [
+       299.9999999999999,
+       -1.4951556757476843e-16,
+       12.500000000000012
+      ],
+      "cylinder": {
+       "axis": [
+        0.0,
+        -0.0,
+        1.0
+       ],
+       "origin": [
+        300.0,
+        0.0,
+        0.0
+       ],
+       "radius": 10.0
+      },
+      "exact": true,
+      "index": 0,
+      "name": "F4:side",
+      "plane_normal": null,
+      "point": [
+       301.1198780611496,
+       9.937095809548971,
+       16.058739548791362
+      ],
+      "surface_type": "cylinder"
+     },
+     {
+      "area": 314.1592653589797,
+      "centroid": [
+       300.00000000000006,
+       4.5471408486623276e-15,
+       25.000000000000007
+      ],
+      "exact": true,
+      "index": 1,
+      "name": "F4:top",
+      "plane_normal": [
+       1.3663757208978214e-15,
+       -3.409412761414568e-15,
+       1.0
+      ],
+      "point": [
+       298.5373856312689,
+       -3.792134934101803,
+       25.0
+      ],
+      "surface_type": "plane"
+     },
+     {
+      "area": 314.1592653589797,
+      "centroid": [
+       299.9999999999999,
+       4.894294280162204e-15,
+       0.0
+      ],
+      "exact": true,
+      "index": 2,
+      "name": "F4:bottom",
+      "plane_normal": [
+       -0.0,
+       0.0,
+       -1.0
+      ],
+      "point": [
+       303.14967165102985,
+       -3.302456803591708,
+       0.0
+      ],
+      "surface_type": "plane"
+     }
+    ]
+   },
+   "model.edges": {
+    "body": "Body4",
+    "edges": [
+     {
+      "end": [
+       308.1786819315798,
+       5.754056122601737,
+       25.0
+      ],
+      "index": 0,
+      "length": 25.0,
+      "mid": [
+       308.1786819315798,
+       5.754056122601737,
+       12.5
+      ],
+      "name": "F4:side",
+      "start": [
+       308.1786819315798,
+       5.754056122601737,
+       0.0
+      ]
+     },
+     {
+      "end": [
+       308.1786819315798,
+       5.754056122601737,
+       0.0
+      ],
+      "index": 1,
+      "length": 62.730351522379536,
+      "mid": [
+       291.8213180684202,
+       -5.7540561226017415,
+       0.0
+      ],
+      "name": "F4:bottom|F4:side",
+      "start": [
+       308.1786819315798,
+       5.754056122601737,
+       0.0
+      ]
+     },
+     {
+      "end": [
+       308.1786819315798,
+       5.754056122601737,
+       25.0
+      ],
+      "index": 2,
+      "length": 62.730351522379536,
+      "mid": [
+       291.8213180684202,
+       -5.7540561226017415,
+       25.0
+      ],
+      "name": "F4:side|F4:top",
+      "start": [
+       308.1786819315798,
+       5.754056122601737,
+       25.0
+      ]
+     }
+    ]
+   },
+   "inspect.measure": {
+    "bodies": [
+     {
+      "area_mm2": 2199.1148575128564,
+      "bbox": {
+       "max": [
+        310.00000000000006,
+        10.000000000000004,
+        25.0
+       ],
+       "min": [
+        290.0,
+        -10.000000000000004,
+        0.0
+       ]
+      },
+      "center_of_mass": [
+       300.0,
+       2.6534669656633685e-17,
+       12.5
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+       "cylinder": 1,
+       "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+       "edges": 3,
+       "faces": 3,
+       "shells": 1,
+       "vertices": 2
+      },
+      "mass_g": 10.131636307827101,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Body4",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 7853.981633974496
+     }
+    ],
+    "body_count": 1,
+    "total": {
+     "area_mm2": 2199.1148575128564,
+     "edges": 3,
+     "faces": 3,
+     "mass_g": 10.131636307827101,
+     "open_bodies_skipped": 0,
+     "vertices": 2,
+     "volume_mm3": 7853.981633974496
+    }
+   },
+   "inspect.classify_points": {
+    "body": "Body4",
+    "results": [
+     {
+      "class": "on",
+      "face": "F4:side",
+      "normal": [
+       0.11198780611496228,
+       0.9937095809548975,
+       -0.0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

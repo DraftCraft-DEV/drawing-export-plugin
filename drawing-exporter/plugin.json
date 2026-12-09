@@ -1,0 +1,86 @@
+{
+  "id": "drawing-exporter",
+  "name": "Drawing Exporter",
+  "version": "0.1.0",
+  "description": "Saves the design as an AutoCAD drawing (.dwg, .dxf), AutoCAD 2000 to 2018: exact solids as 3DSOLIDs, and sketches as lines, arcs, circles, ellipses and splines where they are in the model.",
+  "min_host_version": "0.54.0",
+  "updates": {
+    "github": "DraftCraft-DEV/drawing-export-plugin"
+  },
+  "capabilities": [
+    "formats@0.2"
+  ],
+  "runtime": {
+    "module": "drawing-exporter.wasm",
+    "commands": [
+      "document.inspect",
+      "sketch.inspect",
+      "model.faces",
+      "model.edges",
+      "inspect.measure",
+      "inspect.classify_points"
+    ],
+    "entries": [
+      {
+        "name": "dwg",
+        "kind": "exporter",
+        "label": "AutoCAD drawing (DWG)",
+        "extensions": [
+          "dwg"
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "title": "AutoCAD version",
+              "description": "The AutoCAD version the file is saved for. 2013 and later keep solids in the file's data store; older versions in the entity.",
+              "enum": [
+                "2018",
+                "2013",
+                "2010",
+                "2007",
+                "2004",
+                "2000"
+              ],
+              "default": "2018"
+            }
+          }
+        }
+      },
+      {
+        "name": "dxf",
+        "kind": "exporter",
+        "label": "AutoCAD drawing (DXF)",
+        "extensions": [
+          "dxf"
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "title": "AutoCAD version",
+              "description": "The AutoCAD version the file is saved for. 2013 and later keep solids in the file's data store; older versions in the entity.",
+              "enum": [
+                "2018",
+                "2013",
+                "2010",
+                "2007",
+                "2004",
+                "2000"
+              ],
+              "default": "2018"
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 200000000000,
+      "memory_mib": 256,
+      "host_calls": 256,
+      "deadline_ms": 30000
+    }
+  }
+}

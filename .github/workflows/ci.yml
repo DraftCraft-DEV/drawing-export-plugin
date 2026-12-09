@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  # The SolidCraft release the plugin is checked against, and the wasm-tools that wraps the component.
+  SOLIDCRAFT_TAG: v0.54.1
+  WASM_TOOLS: 1.264.0
+  CARGO_TERM_COLOR: always
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - name: Install wasm-tools and the SolidCraft CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL "https://github.com/bytecodealliance/wasm-tools/releases/download/v${WASM_TOOLS}/wasm-tools-${WASM_TOOLS}-x86_64-linux.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" && cp "$RUNNER_TEMP/wasm-tools-${WASM_TOOLS}-x86_64-linux/wasm-tools" "$RUNNER_TEMP/bin/"
+          v="${SOLIDCRAFT_TAG#v}"
+          curl -fsSL "https://github.com/tangency-labs/solidcraft/releases/download/$SOLIDCRAFT_TAG/solidcraft-cli-$v-linux-x86_64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" && cp "$RUNNER_TEMP/solidcraft-cli-$v-linux-x86_64/solidcraft-cli" "$RUNNER_TEMP/bin/"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: scripts/build.sh
+      # Runs the package's own test cases on the real SolidCraft host and its limits.
+      - run: solidcraft-cli plugin check drawing-exporter
+      - run: solidcraft-cli plugin test drawing-exporter --require-cases

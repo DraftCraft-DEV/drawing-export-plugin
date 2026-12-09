@@ -1,0 +1,12 @@
+{
+  "entry": "dwg",
+  "design": "plate-design.json",
+  "params": {
+    "version": "2018"
+  },
+  "expect": {
+    "reply": {
+      "format": "drawing-exporter.dwg"
+    }
+  }
+}

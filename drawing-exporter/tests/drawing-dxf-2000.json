@@ -1,0 +1,12 @@
+{
+  "entry": "dxf",
+  "design": "drawing-design.json",
+  "params": {
+    "version": "2000"
+  },
+  "expect": {
+    "reply": {
+      "format": "drawing-exporter.dxf"
+    }
+  }
+}

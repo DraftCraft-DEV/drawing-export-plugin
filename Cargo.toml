@@ -1,0 +1,46 @@
+[package]
+name = "drawing-exporter"
+version = "0.1.0"
+edition = "2024"
+description = "SolidCraft exporter plugin: designs saved as AutoCAD drawings (.dwg, .dxf), solids as 3DSOLIDs and sketches as 2D geometry."
+authors = ["DraftCraft Engineering Ventures {D.E.V.} and contributors"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/DraftCraft-DEV/drawing-export-plugin"
+publish = false
+
+[workspace]
+
+[dependencies]
+# cadmpeg's ACIS record decoder alone (Apache-2.0), not its registry's codecs.
+cadmpeg-asm = "=0.6.12"
+cadmpeg-core = "=0.6.12"
+# DraftCraft's drawing model and its DWG and DXF writers (MIT OR Apache-2.0), pinned by commit.
+draftcraft-doc = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ba0294736f5845ddb4cadf292126c737e74fb21f" }
+draftcraft-dwg = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ba0294736f5845ddb4cadf292126c737e74fb21f" }
+draftcraft-dxf = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ba0294736f5845ddb4cadf292126c737e74fb21f" }
+draftcraft-geom = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ba0294736f5845ddb4cadf292126c737e74fb21f" }
+draftcraft-io = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ba0294736f5845ddb4cadf292126c737e74fb21f" }
+serde_json = "1"
+# solidcore, the B-rep kernel SolidCraft is built on (Apache-2.0), from its read-only mirror.
+solidcore-ops = { git = "https://github.com/tangency-labs/solidcore", rev = "2b05a62459976b43742b3a776178c134b03129d8" }
+solidcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "2b05a62459976b43742b3a776178c134b03129d8" }
+solidcore-step = { git = "https://github.com/tangency-labs/solidcore", rev = "2b05a62459976b43742b3a776178c134b03129d8" }
+wit-bindgen = "0.63"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+
+# draftcraft-io's PDF backends, pinned as DraftCraft pins them (Cargo applies only the root's patches).
+[patch.crates-io]
+krilla = { version = "=0.8.2", git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }

@@ -1,0 +1,57 @@
+# Publishes a release when a version tag (v0.1.0) is pushed. SolidCraft offers the release as an update
+# when its tag is newer than the installed version and it has the asset drawing-exporter.zip with a digest.
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+env:
+  # The SolidCraft release the plugin is checked against, and the wasm-tools that wraps the component.
+  SOLIDCRAFT_TAG: v0.54.1
+  WASM_TOOLS: 1.264.0
+  CARGO_TERM_COLOR: always
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - name: Install wasm-tools and the SolidCraft CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL "https://github.com/bytecodealliance/wasm-tools/releases/download/v${WASM_TOOLS}/wasm-tools-${WASM_TOOLS}-x86_64-linux.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" && cp "$RUNNER_TEMP/wasm-tools-${WASM_TOOLS}-x86_64-linux/wasm-tools" "$RUNNER_TEMP/bin/"
+          v="${SOLIDCRAFT_TAG#v}"
+          curl -fsSL "https://github.com/tangency-labs/solidcraft/releases/download/$SOLIDCRAFT_TAG/solidcraft-cli-$v-linux-x86_64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" && cp "$RUNNER_TEMP/solidcraft-cli-$v-linux-x86_64/solidcraft-cli" "$RUNNER_TEMP/bin/"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: The tag is the manifest's version
+        run: |
+          v=$(python3 -c 'import json; print(json.load(open("drawing-exporter/plugin.json"))["version"])')
+          test "${GITHUB_REF_NAME#v}" = "$v" || { echo "::error::tag $GITHUB_REF_NAME is not version $v in drawing-exporter/plugin.json"; exit 1; }
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: scripts/build.sh
+      # Runs the package's own test cases on the real SolidCraft host and its limits.
+      - run: solidcraft-cli plugin check drawing-exporter
+      - run: solidcraft-cli plugin test drawing-exporter --require-cases
+      - run: solidcraft-cli plugin check target/drawing-exporter.zip
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{p = ($2 == v)} p && !/^## /' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md has no section ## ${GITHUB_REF_NAME#v}"; exit 1; }
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A release made by hand on GitHub keeps its title and notes; the workflow adds the zip.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" target/drawing-exporter.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" target/drawing-exporter.zip --title "ACIS Exporter ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          fi

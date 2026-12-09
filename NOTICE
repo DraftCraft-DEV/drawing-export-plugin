@@ -1,0 +1,87 @@
+Drawing Exporter
+Copyright (c) 2026 DraftCraft Engineering Ventures {D.E.V.} and contributors.
+Licensed under the MIT License or the Apache License 2.0, at your option (LICENSE-MIT, LICENSE-APACHE).
+
+
+This repository and the plugin package contain or link third-party material:
+
+shared/acis/
+  The ACIS translator, ported from DraftCraft's ACIS translator (DraftCraft-DEV/DraftCraft,
+  crates/solid/src/acis) by DraftCraft Engineering Ventures {D.E.V.} and contributors, as kept in
+  SteelCraft (crates/cadmpeg/src/acis). Licensed under the MIT License or the Apache License 2.0.
+
+draftcraft-doc, draftcraft-io, draftcraft-dwg, draftcraft-dxf and draftcraft-geom
+(https://github.com/DraftCraft-DEV/DraftCraft, crates/doc, io, dwg, dxf and geom)
+  DraftCraft's drawing model and its DWG and DXF writers, by DraftCraft Engineering Ventures
+  {D.E.V.} and contributors, linked into the plugin package as crates pinned by commit, with the
+  crates they depend on (THIRD-PARTY-LICENSES.txt in the release lists them). src/drawing.rs
+  follows draftcraft-io's own solid writer for the 3DSOLID groups and the data store layout.
+  Licensed under the MIT License or the Apache License 2.0.
+
+cadmpeg-asm and cadmpeg-core 0.6.12 (https://github.com/cadmpeg/cadmpeg)
+  Linked into the plugin package as crates; no code from them is copied into this repository.
+  Licensed under the Apache License 2.0 (LICENSE-APACHE).
+
+solidcore (https://github.com/tangency-labs/solidcore), the crates solidcore-ops,
+solidcore-record and solidcore-step and the solidcore crates they depend on
+  The B-rep kernel SolidCraft is built on, a Rust port of NVIDIA's SMLib, by Tangency Labs and
+  contributors. Linked into the plugin package as crates; no code from it is copied into this
+  repository. Licensed under the Apache License 2.0 (LICENSE-APACHE). Its NOTICE file:
+
+    solidcore
+    Copyright (c) 2026 The solidcore contributors
+
+    This product is a Rust port (a derivative work) of the SMLib and SM_API
+    components of USD BRep, https://github.com/NVIDIA-Omniverse/usd-brep
+    (v1.0.1, commit 3fd5b95), licensed under the Apache License, Version 2.0.
+    See ATTRIBUTION.md for exactly which upstream material is used.
+
+    The upstream work carries the following notice:
+
+      USD BRep is Copyright (c) 2020-2026, NVIDIA CORPORATION & AFFILIATES. All
+      rights reserved. NVIDIA-authored portions of this product are licensed under
+      the Apache License, Version 2.0, except where otherwise noted.
+
+    The upstream SMLib and SM_API source files carry the SPDX header:
+
+      SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+      SPDX-License-Identifier: Apache-2.0
+
+    Upstream third-party notices (THIRD_PARTY_NOTICES.md at the pinned commit) cover
+    OpenUSD, oneTBB, hwloc, MaterialX, OpenSubdiv, CPython, HACL*, pybind11, the
+    UsdSolid proposals, usd-validation-nvidia, the repo bootstrap scripts and optional
+    Python GUI tooling. None of those components is part of SMLib or SM_API, and none
+    is used, ported or redistributed by solidcore, so no further third-party notices
+    apply.
+
+    Modifications: the C++ sources were translated to Rust and restructured (arena
+    topology, typed ids, error values instead of status codes, explicit kernel
+    state instead of a global context). Each ported Rust file names the upstream
+    file(s) it derives from in its header.
+
+wit/plugin.wit
+  The SolidCraft plugin interface, copied unchanged from SolidCraft v0.54.1 by Tangency Labs
+  (https://github.com/tangency-labs/solidcraft, crates/craft-plugin/wit/plugin.wit).
+  Licensed under the MIT License or the Apache License 2.0. Its MIT notice:
+
+MIT License
+
+Copyright (c) 2026 SolidCraft contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
