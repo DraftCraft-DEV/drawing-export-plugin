@@ -199,10 +199,10 @@ fn sketches_are_written_where_they_are_in_the_model() {
             k.sort();
             k
         };
-        assert_eq!(kinds("Plate outline"), ["ARC", "CIRCLE", "ELLIPSE", "LINE", "LINE", "LINE", "LINE", "SPLINE", "SPLINE"], "{year}");
+        assert_eq!(kinds("Plate outline"), ["ARC", "CIRCLE", "ELLIPSE", "LINE", "LINE", "LINE", "LINE", "SPLINE", "SPLINE", "SPLINE"], "{year}");
         assert_eq!(kinds("Side"), ["ARC", "CIRCLE", "LINE"], "{year}");
         assert_eq!(kinds("Raised"), ["CIRCLE", "SPLINE"], "{year}");
-        assert_eq!(kinds("Tilted"), ["CIRCLE", "ELLIPSE", "LINE", "LINE"], "{year}");
+        assert_eq!(kinds("Tilted"), ["CIRCLE", "ELLIPSE", "LINE", "LINE", "SPLINE"], "{year}");
         assert_eq!(kinds("Body1"), ["3DSOLID"], "{year}");
         let circle = |layer: &str| -> ([f64; 3], f64) {
             let (_, g) = on(layer).into_iter().find(|(t, _)| t == "CIRCLE").expect("circle");
@@ -233,6 +233,48 @@ fn sketches_are_written_where_they_are_in_the_model() {
         let (_, raised) = on("Raised").into_iter().find(|(t, _)| t == "SPLINE").expect("spline");
         assert_eq!(fs(raised, 11), [0.0, 20.0, 40.0], "{year}");
         assert!(fs(raised, 31).iter().all(|z| (z - 40.0).abs() < 1e-9), "{year}: {raised:?}");
+    }
+}
+
+/// A conic is written exactly, as the rational quadratic spline it is: its start, apex and end
+/// as control points, the apex weighted rho / (1 - rho), so the curve's middle is at rho from
+/// the chord's middle to the apex, as SolidCraft draws it. On XY and on the tilted plane.
+#[test]
+fn conics_are_written_as_exact_rational_splines() {
+    let data = fixture("drawing");
+    // (start, apex, end, rho) in the model: on XY, and on the plane through (300, 0, 0) with x
+    // along (0.6, 0, 0.8).
+    let tilted = |p: [f64; 2]| [300.0 + 0.6 * p[0], p[1], 0.8 * p[0]];
+    let flat = |p: [f64; 2]| [p[0], p[1], 0.0];
+    let want = [
+        ("Plate outline", [flat([120.0, 10.0]), flat([140.0, 30.0]), flat([160.0, 10.0])], 0.4),
+        ("Tilted", [tilted([0.0, 30.0]), tilted([10.0, 40.0]), tilted([20.0, 30.0])], 0.7),
+    ];
+    for year in YEARS {
+        let dxf = export(host(&data), "dxf", &json!({"version": year}).to_string()).expect("export");
+        let ents = dxf_entities(&String::from_utf8_lossy(&dxf));
+        for (layer, pts, rho) in want {
+            let (_, g) = ents
+                .iter()
+                .filter(|(t, g)| t == "SPLINE" && g.iter().any(|(c, v)| *c == 8 && v == layer))
+                .find(|(_, g)| fs(g, 10).len() == 3 && fs(g, 41).len() == 3)
+                .unwrap_or_else(|| panic!("{year} {layer}: no rational quadratic spline"));
+            assert_eq!(f(g, 71), 2.0, "{year} {layer}: degree");
+            assert!(f(g, 70) as i64 & 4 != 0, "{year} {layer}: rational flag");
+            assert_eq!(fs(g, 40), [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "{year} {layer}: knots");
+            let (xs, ys, zs, ws) = (fs(g, 10), fs(g, 20), fs(g, 30), fs(g, 41));
+            let ctrl: Vec<[f64; 3]> = (0..3).map(|i| [xs[i], ys[i], zs[i]]).collect();
+            for (got, want) in ctrl.iter().zip(&pts) {
+                assert!(near(*got, *want), "{year} {layer}: {got:?} != {want:?}");
+            }
+            let w = rho / (1.0 - rho);
+            assert!((ws[0] - 1.0).abs() < 1e-12 && (ws[1] - w).abs() < 1e-12 && (ws[2] - 1.0).abs() < 1e-12, "{year} {layer}: {ws:?}");
+            // The spline at its middle parameter, and the conic's shoulder point.
+            let mid: [f64; 3] = [0, 1, 2].map(|k| (ctrl[0][k] + 2.0 * ws[1] * ctrl[1][k] + ctrl[2][k]) / (2.0 + 2.0 * ws[1]));
+            let chord: [f64; 3] = [0, 1, 2].map(|k| (pts[0][k] + pts[2][k]) / 2.0);
+            let shoulder: [f64; 3] = [0, 1, 2].map(|k| chord[k] + rho * (pts[1][k] - chord[k]));
+            assert!(near(mid, shoulder), "{year} {layer}: {mid:?} != {shoulder:?}");
+        }
     }
 }
 
@@ -292,7 +334,7 @@ fn hostile_replies_never_panic() {
     let mut bad = data.clone();
     for (_, s) in bad["sketches"].as_object_mut().expect("sketches").iter_mut() {
         for c in s["curves"].as_array_mut().expect("curves") {
-            for v in ["start_at", "end_at", "center_at", "major_at", "points_at", "radius", "minor_radius", "degree", "knots"] {
+            for v in ["start_at", "end_at", "center_at", "major_at", "apex_at", "rho", "points_at", "radius", "minor_radius", "degree", "knots"] {
                 if c.get(v).is_some() {
                     c[v] = json!("nonsense");
                 }

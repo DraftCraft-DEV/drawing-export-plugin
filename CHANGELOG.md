@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A sketch's conics are written exactly, as rational quadratic splines; they were left out.
+
 ## 0.1.0
 
 ### New

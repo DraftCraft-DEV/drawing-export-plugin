@@ -35,7 +35,9 @@ sketch, named after them.
   - lines, circles and arcs;
   - ellipses;
   - splines: a fit point spline through its fit points, a control point spline with its own
-    control points, knots and weights.
+    control points, knots and weights;
+  - conics, exactly, as the rational quadratic spline a conic is (its apex the middle control
+    point).
 
   A sketch on the XY plane or one parallel to it (the usual plate or part outline) is written as
   plain 2D geometry. One on any other plane keeps its plane's direction, as AutoCAD writes
