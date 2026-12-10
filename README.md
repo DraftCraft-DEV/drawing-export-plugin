@@ -62,7 +62,10 @@ cones, spheres and tori. Some bodies are refused, and nothing is written, with t
 face or edge named. The exporter never writes a solid it is not sure of. A body is refused when it
 has:
 
-- a face on a spline surface (a loft, a sweep, a variable fillet);
+- a face on a spline surface (a loft, a sweep, a variable fillet). Solids that came from AutoCAD
+  often have them: AutoCAD keeps many of its faces as spline surfaces, procedural ones among them,
+  and the Drawing Importer brings those in exactly, as spline surfaces. Such a solid is refused
+  until SolidCraft's read-only commands describe spline surfaces;
 - an edge that is none of those curves (where two round faces of different sizes cross);
 - no exact solid at all (a mesh from STL, OBJ or 3MF; Convert Mesh makes it a solid first).
 
