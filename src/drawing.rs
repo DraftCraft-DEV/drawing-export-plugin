@@ -10,7 +10,8 @@
 //!   entity. Each body is on a layer named after it.
 //! - **Sketches** become 2D drawing geometry, where they are in the model, each on a layer named
 //!   after the sketch: lines, circles, arcs, ellipses and splines (fit point splines through their
-//!   fit points, control point splines with their own knots and weights). A sketch on a plane
+//!   fit points, control point splines with their own knots and weights; a conic as the rational
+//!   quadratic spline it is). A sketch on a plane
 //!   parallel to XY uses DraftCraft's own entities; one on any other plane is written with its
 //!   plane's direction (DXF group 210), as AutoCAD writes a curve drawn in a turned UCS.
 //!   Construction geometry is left out.
@@ -194,7 +195,7 @@ impl Builder {
         Ok(())
     }
 
-    /// One curve; `false` when it is not one this writes (a conic) or is degenerate.
+    /// One curve; `false` when it is not one this writes or is degenerate.
     fn curve(&mut self, layer: &str, pl: &Plane, c: &Value) -> Result<bool, String> {
         let at = |k: &str| c.get(k).and_then(pt2);
         let kind = c.get("type").and_then(Value::as_str).unwrap_or("");
@@ -276,6 +277,7 @@ impl Builder {
                 }
             }
             "spline" => return self.spline(layer, pl, c),
+            "conic" => return self.conic(layer, pl, c),
             _ => return Ok(false),
         }
         Ok(true)
@@ -328,6 +330,31 @@ impl Builder {
             let fit: Vec<Vec2> = pts.iter().map(|p| Vec2::new(p[0], p[1])).collect();
             draftcraft_geom::Spline::from_fit(&fit, periodic)
         };
+        self.place_spline(layer, pl, s)
+    }
+
+    /// A conic (`start`, `apex`, `end`, `rho`) exactly: a rational quadratic B-spline with the
+    /// apex as its middle control point, weighted `rho / (1 - rho)` as SolidCraft draws it (0.5
+    /// is a parabola, less an ellipse's arc, more a hyperbola's).
+    fn conic(&mut self, layer: &str, pl: &Plane, c: &Value) -> Result<bool, String> {
+        let at = |k: &str| c.get(k).and_then(pt2);
+        let (Some(a), Some(apex), Some(b)) = (at("start_at"), at("apex_at"), at("end_at")) else { return Ok(false) };
+        let rho = c.get("rho").and_then(Value::as_f64).unwrap_or(f64::NAN);
+        if !(rho.is_finite() && rho > 0.0 && rho < 1.0) || (a[0] - b[0]).hypot(a[1] - b[1]) <= 1e-12 {
+            return Ok(false);
+        }
+        let w = rho / (1.0 - rho);
+        let control = [a, apex, b].iter().map(|p| Vec2::new(p[0], p[1])).collect();
+        let mut s = draftcraft_geom::Spline::from_control(control, 2);
+        s.knots = vec![0.0, 0.0, 0.0, 1.0, 1.0, 1.0];
+        if (w - 1.0).abs() > 1e-12 {
+            s.weights = vec![1.0, w, 1.0];
+        }
+        self.place_spline(layer, pl, s)
+    }
+
+    /// A spline in the sketch plane's coordinates, written where the plane is.
+    fn place_spline(&mut self, layer: &str, pl: &Plane, s: draftcraft_geom::Spline) -> Result<bool, String> {
         if pl.flat() && pl.n[2] > 0.0 && pl.o[2].abs() <= 1e-12 {
             // On the XY plane, the right way up: DraftCraft's own spline, moved to the plane's origin.
             let mut s = s;

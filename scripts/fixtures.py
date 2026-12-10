@@ -8,7 +8,8 @@ Also writes drawing-exporter/tests/<case>-design.json, the designs the host test
 (HOST_DESIGNS, and "empty", a design with no body). A case with sketches also records each
 visible sketch's sketch.inspect reply, under "sketches" by id.
 
-Usage: scripts/fixtures.py <solidcraft-cli>   (run from the repository root)
+Usage: scripts/fixtures.py <solidcraft-cli> [case ...]   (run from the repository root; with case
+names, only those cases are written again)
 """
 import json, os, subprocess, sys, tempfile, zipfile
 
@@ -47,6 +48,7 @@ CASES = {
         {"command": "sketch.ellipse", "params": {"center": [100, 60], "major": [125, 60], "minor_radius": 10}},
         {"command": "sketch.spline.fit_point", "params": {"points": [[10, 10], [40, 30], [70, 15], [100, 35]]}},
         {"command": "sketch.spline.control_point", "params": {"points": [[10, 100], [40, 90], [70, 110], [100, 95]]}},
+        {"command": "sketch.conic", "params": {"start": [120, 10], "apex": [140, 30], "end": [160, 10], "rho": 0.4}},
         {"command": "sketch.finish", "params": {}},
         {"command": "sketch.create", "params": {"plane": "XZ", "name": "Side"}},
         {"command": "sketch.line", "params": {"points": [[0, 0], [50, 0]]}},
@@ -61,6 +63,7 @@ CASES = {
         {"command": "sketch.line", "params": {"points": [[0, 0], [30, 0], [30, 20]]}},
         {"command": "sketch.circle.center", "params": {"center": [15, 10], "radius": 3}},
         {"command": "sketch.ellipse", "params": {"center": [50, 10], "major": [60, 10], "minor_radius": 4}},
+        {"command": "sketch.conic", "params": {"start": [0, 30], "apex": [10, 40], "end": [20, 30], "rho": 0.7}},
         {"command": "sketch.finish", "params": {}},
         {"command": "solid.box", "params": {"corner": [0, 0, 0], "length": 50, "width": 40, "height": 10}},
     ],
@@ -89,8 +92,10 @@ def run(cli, design, steps):
 
 
 def main():
-    cli = sys.argv[1]
+    cli, only = sys.argv[1], set(sys.argv[2:])
     for case, steps in CASES.items():
+        if only and case not in only:
+            continue
         with tempfile.TemporaryDirectory() as d:
             design = os.path.join(d, case + ".sc")
             subprocess.run([cli, "run", "-", "--save", design, "--quiet"], input=json.dumps(steps).encode(), check=True, capture_output=True)
@@ -115,6 +120,8 @@ def main():
                 json.dump(data, f, indent=1)
                 f.write("\n")
             print(case, [(n, round(v["inspect.measure"]["bodies"][0]["volume_mm3"], 3)) for n, v in data["bodies"].items()])
+    if only and "empty" not in only:
+        return
     with tempfile.TemporaryDirectory() as d:
         design = os.path.join(d, "empty.sc")
         subprocess.run([cli, "run", "-", "--save", design, "--quiet"], input=b"[]", check=True, capture_output=True)

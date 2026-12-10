@@ -14,14 +14,14 @@
   "metadata": {},
   "name": "drawing",
   "params": [],
-  "path": "/tmp/tmphco0899p/drawing.sc",
+  "path": "/tmp/tmpgng4tz4u/drawing.sc",
   "redo": 0,
   "revision": 1,
   "selection": [],
   "sketches": [
    {
-    "curves": 11,
-    "dof": 35,
+    "curves": 12,
+    "dof": 41,
     "id": 1,
     "name": "Plate outline",
     "profiles": 3,
@@ -50,8 +50,8 @@
     "wires_ok": true
    },
    {
-    "curves": 6,
-    "dof": 12,
+    "curves": 7,
+    "dof": 18,
     "id": 4,
     "name": "Tilted",
     "profiles": 2,
@@ -64,7 +64,7 @@
    {
     "error": null,
     "id": 1,
-    "ms": 0.827772,
+    "ms": 0.421547,
     "name": "Plate outline",
     "rolled_back": false,
     "suppressed": false,
@@ -74,7 +74,7 @@
    {
     "error": null,
     "id": 2,
-    "ms": 0.056771,
+    "ms": 0.054156,
     "name": "Side",
     "rolled_back": false,
     "suppressed": false,
@@ -84,7 +84,7 @@
    {
     "error": null,
     "id": 3,
-    "ms": 0.702651,
+    "ms": 1.490635,
     "name": "Raised",
     "rolled_back": false,
     "suppressed": false,
@@ -94,7 +94,7 @@
    {
     "error": null,
     "id": 4,
-    "ms": 3.738038,
+    "ms": 0.403551,
     "name": "Tilted",
     "rolled_back": false,
     "suppressed": false,
@@ -104,7 +104,7 @@
    {
     "error": null,
     "id": 5,
-    "ms": 4.6626710000000005,
+    "ms": 111.19654700000001,
     "name": "Box1",
     "rolled_back": false,
     "suppressed": false,
@@ -824,15 +824,38 @@
      ],
      "tangent_handles": [],
      "type": "spline"
+    },
+    {
+     "apex": "p16",
+     "apex_at": [
+      140.0,
+      30.0
+     ],
+     "construction": false,
+     "end": "p15",
+     "end_at": [
+      160.0,
+      10.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "n1",
+     "rho": 0.4,
+     "start": "p14",
+     "start_at": [
+      120.0,
+      10.0
+     ],
+     "type": "conic"
     }
    ],
-   "dof": 35,
+   "dof": 41,
    "failing": [],
    "fully_constrained": false,
    "id": 1,
    "links": [],
    "name": "Plate outline",
-   "planar_dof": 35,
+   "planar_dof": 41,
    "plane": {
     "origin": [
      0.0,
@@ -1178,6 +1201,51 @@
      "world": [
       100.0,
       95.0,
+      0.0
+     ]
+    },
+    {
+     "at": [
+      120.0,
+      10.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "p14",
+     "link": null,
+     "world": [
+      120.0,
+      10.0,
+      0.0
+     ]
+    },
+    {
+     "at": [
+      160.0,
+      10.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "p15",
+     "link": null,
+     "world": [
+      160.0,
+      10.0,
+      0.0
+     ]
+    },
+    {
+     "at": [
+      140.0,
+      30.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "p16",
+     "link": null,
+     "world": [
+      140.0,
+      30.0,
       0.0
      ]
     }
@@ -1825,15 +1893,38 @@
       6.0
      ],
      "type": "line"
+    },
+    {
+     "apex": "p8",
+     "apex_at": [
+      10.0,
+      40.0
+     ],
+     "construction": false,
+     "end": "p7",
+     "end_at": [
+      20.0,
+      30.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "n1",
+     "rho": 0.7,
+     "start": "p6",
+     "start_at": [
+      0.0,
+      30.0
+     ],
+     "type": "conic"
     }
    ],
-   "dof": 12,
+   "dof": 18,
    "failing": [],
    "fully_constrained": false,
    "id": 4,
    "links": [],
    "name": "Tilted",
-   "planar_dof": 12,
+   "planar_dof": 18,
    "plane": {
     "origin": [
      300.0,
@@ -2000,6 +2091,51 @@
       330.0,
       6.0,
       40.0
+     ]
+    },
+    {
+     "at": [
+      0.0,
+      30.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "p6",
+     "link": null,
+     "world": [
+      300.0,
+      30.0,
+      0.0
+     ]
+    },
+    {
+     "at": [
+      20.0,
+      30.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "p7",
+     "link": null,
+     "world": [
+      312.0,
+      30.0,
+      16.0
+     ]
+    },
+    {
+     "at": [
+      10.0,
+      40.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "p8",
+     "link": null,
+     "world": [
+      306.0,
+      40.0,
+      8.0
      ]
     }
    ],
