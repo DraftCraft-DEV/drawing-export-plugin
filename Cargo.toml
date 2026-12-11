@@ -14,13 +14,13 @@ publish = false
 # cadmpeg's ACIS record decoder alone (Apache-2.0), not its registry's codecs.
 cadmpeg-asm = "=0.6.12"
 cadmpeg-core = "=0.6.12"
-# DraftCraft's drawing model and its DWG and DXF writers (MIT OR Apache-2.0), pinned by commit: the
-# head of DraftCraft's `DWG` branch, until it merges into DraftCraft's main.
-draftcraft-doc = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "276ecfe61d6df3830a5705b0bff29019fda459f9" }
-draftcraft-dwg = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "276ecfe61d6df3830a5705b0bff29019fda459f9" }
-draftcraft-dxf = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "276ecfe61d6df3830a5705b0bff29019fda459f9" }
-draftcraft-geom = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "276ecfe61d6df3830a5705b0bff29019fda459f9" }
-draftcraft-io = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "276ecfe61d6df3830a5705b0bff29019fda459f9" }
+# DraftCraft's drawing model and its DWG and DXF writers (MIT OR Apache-2.0), pinned by commit on
+# DraftCraft's main.
+draftcraft-doc = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ed948b46fd9d083c91448e5dd5323ab6da24da05" }
+draftcraft-dwg = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ed948b46fd9d083c91448e5dd5323ab6da24da05" }
+draftcraft-dxf = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ed948b46fd9d083c91448e5dd5323ab6da24da05" }
+draftcraft-geom = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ed948b46fd9d083c91448e5dd5323ab6da24da05" }
+draftcraft-io = { git = "https://github.com/DraftCraft-DEV/DraftCraft", rev = "ed948b46fd9d083c91448e5dd5323ab6da24da05" }
 serde_json = "1"
 # solidcore, the B-rep kernel SolidCraft is built on (Apache-2.0), from its read-only mirror.
 solidcore-ops = { git = "https://github.com/tangency-labs/solidcore", rev = "2b05a62459976b43742b3a776178c134b03129d8" }
