@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 DraftCraft Engineering Ventures {D.E.V.} and contributors.
+# Copyright (c) 2026 Design Engineering Ventures {D.E.V.} and contributors.
 # SPDX-License-Identifier: MIT OR Apache-2.0
 """Writes target/THIRD-PARTY-LICENSES.txt: every crate linked into the plugin's wasm component,
 with its licence and the licence and notice files it ships, as the licences of those crates ask a
